@@ -1,0 +1,26 @@
+{
+  "source": "KiTS23 ccRCC, tumor_necrosis. protocol_v1 files read-only. Locked native 3D EDT >2mm and HU>=0. Official aggregate for holdout. Patient feature-wise median of 3 on development.",
+  "seed": 20261214,
+  "outcome": "A",
+  "icc_min": 0.9,
+  "models": [
+    "M3_l2",
+    "M3_lasso",
+    "M3_stable_lasso"
+  ],
+  "C_grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1,
+    3,
+    10
+  ],
+  "cv": "Same 100 outer folds as Gate 2 (stratified 5 folds x20), summary mean and sample SD of 20 pooled OOF AUCs, average Brier. Inside each outer fit and at final fit, stratified shuffled 5-fold CV seed 20261214. Max mean validation AUC. Ties choose smallest C. Fit ICC(2,1) filter on training only in both loops for M3_stable_lasso, then z-score on training only. No layer or outcome prefilter. All 107 original features; no added clinical or R variables.",
+  "estimators": "No class weights. L2 lbfgs tol 1e-8. L1 liblinear tol 1e-6 (default synthetic intercept scale 1).",
+  "reliability": "Patient median; two-sided Mann-Whitney asymptotic with continuity correction; unadjusted P<0.05 for requested descriptive proportion. ICC(2,1) single absolute agreement.",
+  "evaluation": "Frozen scores on 81. DeLong placement covariance with ties at 0.5, two-sided paired P vs frozen N2+_20 L2_M0_R. CITL unit slope, calibration slope free intercept. No recalibration."
+}
