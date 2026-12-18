@@ -1,0 +1,20 @@
+{
+  "group": "N2+",
+  "q": 20,
+  "columns": {
+    "D_relative_rms": "D_relative",
+    "C_offset_rms": "C_offset"
+  },
+  "aggregation": "median_of_three",
+  "volume": "ln(V_tumor) after filtering and annotation aggregation",
+  "seed": 20261214,
+  "folds": 5,
+  "repeats": 20,
+  "C": 1,
+  "selection": "Min training unpenalized AIC per endpoint, preprocessing and outer split. Full-cohort AIC for descriptive LRT only.",
+  "cv": "Mean and sample SD across 20 repeated pooled out-of-fold AUCs. Mean Brier loss. Same splits for every model and preprocessing within endpoint.",
+  "ranking": "Strongest single spatial addition by minimum full-development LRT P vs M1_best. Secondary endpoint by greater best single-feature CV AUC gain over M1_best. Exploratory.",
+  "drc_if_abs_spearman_below": 0.8,
+  "dev_ids_sha256": "c2c944b2da7b4a47c4e1019c41c9f89b12e69bf4e0cd7fc5cebf648490190060",
+  "feature_sha256": "bbb27def98fd4b1d742bf410e0a09ec9aeb46064f8c2f10fc87869bc10838590"
+}
