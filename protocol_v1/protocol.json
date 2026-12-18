@@ -1,0 +1,63 @@
+{
+  "version": "protocol_v1",
+  "endpoint": "tumor_necrosis",
+  "primary": "N2+_20,L2,M0_R vs M0",
+  "features": "CT native grid, official tumor = 2 or each instance. EDT >2 mm then HU >=0 for N2+; N0 = raw. HU <= linear q percentile including all ties. R = ratio of mean radii relative to tumor centroid, D = ratio of RMS radii relative to own centroids. V = retained mask mL.",
+  "development": "190 Gate 1 median of three annotation feature values per patient, then natural log(V). Official aggregate is an agreement check only.",
+  "holdout": "All 81 with official aggregate. Flag n<50. Stop on empty. No recalibration of predictions.",
+  "variants": {
+    "N2+_20": [
+      "N2+",
+      20
+    ],
+    "N2+_10": [
+      "N2+",
+      10
+    ],
+    "N2+_30": [
+      "N2+",
+      30
+    ],
+    "N0_20": [
+      "N0",
+      20
+    ]
+  },
+  "models": {
+    "M0": [
+      "logV"
+    ],
+    "M0_R": [
+      "logV",
+      "R"
+    ],
+    "M0_D": [
+      "logV",
+      "D"
+    ],
+    "M1b_lt40": [
+      "logV",
+      "HU_median",
+      "HU_iqr",
+      "F_lt40"
+    ],
+    "M2_R": [
+      "logV",
+      "HU_median",
+      "HU_iqr",
+      "F_lt40",
+      "R"
+    ]
+  },
+  "estimators": [
+    "L2",
+    "MLE"
+  ],
+  "C": 1,
+  "scaling": "development mean and population SD for prediction. Association OR per sample SD within 81 or 271, same SD in their subgroups. Also report holdout OR per development sample SD.",
+  "validation": "Fixed predictions. AUC DeLong 95% CI. Paired DeLong two-sided p, stratified patient paired percentile bootstrap CIs. Brier differences extended minus comparator. CITL via intercept with unit logit slope offset. Calibration slope with free intercept. Inferential regressions independent of predictions.",
+  "bootstrap": 5000,
+  "seed": 20261214,
+  "subgroups": "Z spacing <=3 vs >3 mm; pathology size <=4 vs >4 cm. Subgroup associations are exploratory.",
+  "pooled": "After sealed holdout. Original development aggregation plus official holdout. Main and interaction models unpenalized with and without batch, interaction controls for logV and both main effects. Thin and thick analyses use logV. 5x20 repeated stratified CV with training-only scaling, L2 C=1 and pooled OOF AUC per repeat. Holdout DCA thresholds 10-50% in 1 point increments with risk >= threshold."
+}
