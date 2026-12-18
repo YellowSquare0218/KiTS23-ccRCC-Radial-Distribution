@@ -1,0 +1,10 @@
+# Main analysis environment (Python 3.11.14)
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.8.0
+statsmodels==0.14.6
+nibabel
+imagecodecs
+
+# The separate PyRadiomics extraction environment is documented in README.md.
